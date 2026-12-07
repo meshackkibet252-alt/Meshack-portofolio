@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +9,7 @@
 
   <meta
     name="description"
-    content="Explore the portfolio of Meshack Kibet, a self-taught full-stack developer building KIVARO and business websites. Get cyber café, government online application, printing, computer support, website design and IT services."
+    content="Explore the portfolio of Meshack Kibet, a self-taught full-stack developer building KIVARO and business websites. Get cyber cafÃ©, government online application, printing, computer support, website design and IT services."
   >
 
   <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
   >
   <meta
     property="og:description"
-    content="Software development, business websites, cyber café services and IT support."
+    content="Software development, business websites, cyber cafÃ© services and IT support."
   >
 
   <link rel="stylesheet" href="styles.css">
@@ -297,7 +297,7 @@
     }
 
     .service-dropdown[open] summary::after {
-      content: "−";
+      content: "âˆ’";
     }
 
     .service-dropdown summary:hover,
@@ -474,7 +474,39 @@
         animation-duration: 0.01ms !important;
       }
     }
-  </style>
+  /* ==========================================
+   PREMIUM HERO TYPING ANIMATION
+========================================== */
+.hero-role {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(19px, 2.5vw, 27px);
+  font-weight: 700;
+  color: var(--gold-light);
+  margin: -8px 0 20px;
+  min-height: 42px;
+}
+#typing-text {
+  color: var(--gold);
+  text-shadow:
+    0 0 10px rgba(214, 173, 97, 0.55),
+    0 0 25px rgba(214, 173, 97, 0.3);
+}
+.typing-cursor {
+  display: inline-block;
+  color: var(--gold);
+  margin-left: 3px;
+  animation: cursorBlink 0.7s infinite;
+}
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+}</style>
 </head>
 
 <body>
@@ -494,7 +526,7 @@
         aria-expanded="false"
         aria-controls="nav-links"
       >
-        ☰
+        â˜°
       </button>
 
       <ul class="nav-links" id="nav-links">
@@ -520,7 +552,9 @@
 
           <h1>Meshack Kibet</h1>
 
-          <h2>Full-Stack Developer | IT Support | Cyber Services</h2>
+          <p class="hero-role">
+  I'm a <span id="typing-text">Full-Stack Developer</span><span class="typing-cursor">|</span>
+</p>
 
           <p>
             I am a self-taught developer passionate about building practical
@@ -592,7 +626,7 @@
           </article>
 
           <article class="content-card">
-            <h3>From Cyber Café Work to Software Development</h3>
+            <h3>From Cyber CafÃ© Work to Software Development</h3>
 
             <p>
               During school holidays, I gained practical experience working
@@ -819,10 +853,10 @@
 
           <article class="project-card">
             <span class="project-type">IT & Customer Support</span>
-            <h3>Cyber Café & IT Services</h3>
+            <h3>Cyber CafÃ© & IT Services</h3>
 
             <p>
-              My cyber café and IT service areas include online application
+              My cyber cafÃ© and IT service areas include online application
               assistance, document services, computer support, digital
               account security and website development.
             </p>
@@ -841,13 +875,13 @@
       </div>
     </section>
 
-    <!-- CYBER CAFÉ & IT SERVICES -->
+    <!-- CYBER CAFÃ‰ & IT SERVICES -->
     <section class="section services-section" id="services">
       <div class="container">
 
         <div class="section-heading">
-          <p class="section-label">CYBER CAFÉ & IT SUPPORT</p>
-          <h2>Complete Cyber Café & IT Services</h2>
+          <p class="section-label">CYBER CAFÃ‰ & IT SUPPORT</p>
+          <h2>Complete Cyber CafÃ© & IT Services</h2>
 
           <p>
             Government online services, tax assistance, education applications,
@@ -1508,7 +1542,7 @@
           <p class="section-label">LET'S CONNECT</p>
           <h2>Contact Me</h2>
           <p>
-            Need a website, business software, cyber café service or IT support?
+            Need a website, business software, cyber cafÃ© service or IT support?
             Contact me to discuss your requirements.
           </p>
         </div>
@@ -1599,7 +1633,7 @@
     <div class="container">
 
       <p>
-        <strong>Meshack Kibet</strong> — Full-Stack Developer & IT Services
+        <strong>Meshack Kibet</strong> â€” Full-Stack Developer & IT Services
       </p>
 
       <p>
@@ -1612,7 +1646,7 @@
         All rights reserved.
       </p>
 
-      <a class="back-to-top" href="#top">Back to top ↑</a>
+      <a class="back-to-top" href="#top">Back to top â†‘</a>
 
     </div>
   </footer>
@@ -1667,7 +1701,55 @@
         });
       });
     });
-  </script>
+  // ==========================================
+// PREMIUM HERO TYPING ANIMATION
+// ==========================================
+const typingElement = document.getElementById("typing-text");
+if (typingElement) {
+  const titles = [
+    "Full-Stack Developer",
+    "Software Engineer",
+    "Digital Technology Enthusiast",
+    "IT Solutions Specialist",
+    "Web Application Developer"
+  ];
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (!reducedMotion) {
+    let titleIndex = 0;
+    let characterIndex = titles[0].length;
+    let deleting = true;
+    function typeEffect() {
+      const currentTitle = titles[titleIndex];
+      if (deleting) {
+        characterIndex--;
+        typingElement.textContent =
+          currentTitle.substring(0, characterIndex);
+        if (characterIndex <= 0) {
+          deleting = false;
+          titleIndex = (titleIndex + 1) % titles.length;
+          setTimeout(typeEffect, 350);
+          return;
+        }
+      } else {
+        const nextTitle = titles[titleIndex];
+        characterIndex++;
+        typingElement.textContent =
+          nextTitle.substring(0, characterIndex);
+        if (characterIndex >= nextTitle.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1800);
+          return;
+        }
+      }
+      setTimeout(typeEffect, deleting ? 45 : 85);
+    }
+    setTimeout(typeEffect, 1800);
+  }
+}</script>
 
 </body>
 </html>
+
+
